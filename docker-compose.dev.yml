@@ -1,0 +1,55 @@
+version: '3.8'
+
+# Development Docker Compose Configuration
+# Use this for development with hot reload and live code changes
+# Command: docker-compose -f docker-compose.dev.yml up
+
+services:
+  # Backend Service - Flask API with hot reload
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stock-prediction-backend-dev
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Mount code for hot reload
+      - ./backend:/app
+      # Exclude venv from mount
+      - /app/venv
+    networks:
+      - stock-prediction-network
+    command: python prediction_server.py
+
+  # Frontend Service - React with development server
+  frontend:
+    image: node:18-alpine
+    container_name: stock-prediction-frontend-dev
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_PREDICTION_API_URL=http://localhost:5000/api/predict
+      - REACT_APP_USE_RAPIDAPI=true
+      - REACT_APP_RAPIDAPI_KEY=${REACT_APP_RAPIDAPI_KEY}
+      - REACT_APP_USE_REAL_TIME=true
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    volumes:
+      # Mount code for hot reload
+      - .:/app
+      - /app/node_modules
+    networks:
+      - stock-prediction-network
+    command: npm start
+    stdin_open: true
+    tty: true
+
+networks:
+  stock-prediction-network:
+    driver: bridge

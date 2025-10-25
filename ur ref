@@ -1,0 +1,8 @@
+docker compose up --build
+
+python prediction_server.py
+npm start
+
+
+Frontend (React + Nginx)	http://localhost:80	
+Backend (Flask API)	http://localhost:5000	

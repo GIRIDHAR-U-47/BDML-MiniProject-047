@@ -1,0 +1,23 @@
+<svg width="400" height="120" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circle background -->
+  <circle cx="55" cy="55" r="45" fill="#1e3a8a"/>
+  
+  <!-- Green arrow -->
+  <path d="M 75 25 L 95 25 L 95 45 L 85 35 L 75 45 Z" fill="#10b981" stroke="#10b981" stroke-width="2"/>
+  <path d="M 85 35 L 85 65" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Candlestick chart -->
+  <g fill="#ffffff">
+    <rect x="20" y="50" width="6" height="25"/>
+    <rect x="30" y="45" width="6" height="30"/>
+    <rect x="40" y="55" width="6" height="20"/>
+    <rect x="50" y="40" width="6" height="35"/>
+    <rect x="60" y="48" width="6" height="27"/>
+  </g>
+  
+  <!-- GIRAM text -->
+  <text x="130" y="70" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#1e3a8a">GIRAM</text>
+  
+  <!-- Subtitle -->
+  <text x="130" y="95" font-family="Arial, sans-serif" font-size="14" fill="#6b7280" letter-spacing="2">STOCK MARKET PREDICTIONS</text>
+</svg>
